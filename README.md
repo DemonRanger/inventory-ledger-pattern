@@ -1,4 +1,4 @@
-# Inventory Ledger Pattern — Concurrent Checkout Without Lock Contention
+# Inventory Ledger Pattern - Concurrent Checkout Without Lock Contention
 
 ## The Problem
 
@@ -13,11 +13,11 @@ This works fine for single-threaded traffic. It breaks under concurrent load.
 When a web checkout and a POS checkout hit the same product simultaneously,
 both transactions try to `UPDATE` the same product row. This causes:
 
-- **Lock contention** — one transaction waits for the other to release the row lock
-- **Deadlocks** — under higher concurrency, two transactions can lock each other out
-- **Overselling** — if the inventory check and decrement aren't atomic, you sell stock you don't have
+- **Lock contention** - one transaction waits for the other to release the row lock
+- **Deadlocks** - under higher concurrency, two transactions can lock each other out
+- **Overselling** - if the inventory check and decrement aren't atomic, you sell stock you don't have
 
-## The Solution — Fulfillment-Level Ledger Rows
+## The Solution - Fulfillment-Level Ledger Rows
 
 Move inventory entirely off the product row into isolated `inventory_ledger` rows,
 one per product per location. Checkouts take a pessimistic row-level lock
@@ -32,7 +32,7 @@ one per product per location. Checkouts take a pessimistic row-level lock
 
 | File | Purpose |
 |---|---|
-| `schema.sql` | Table definitions — products, ledger, orders |
+| `schema.sql` | Table definitions - products, ledger, orders |
 | `checkout.ts` | Core checkout logic with `SELECT ... FOR UPDATE` |
 
 ## Key Tradeoff
